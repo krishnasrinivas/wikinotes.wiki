@@ -24,25 +24,38 @@ format.json would be:
 }
 ```
 
-Object json file would look like:
-```
-{
-  "version" : 1,
-  "name" : "golden-gate.jpg",
-  "etag" : "33b4920378a69aa3a49f5c65f30c101b",
-  "created" : "2017-03-29T17:47:35.372Z",
-  "anonymous" : false
-}
-
-```
-
 Command line will look like:
 ```
 minio --cache-dir /mnt/cache --cache-max 80 --cache-expiry 180 gateway s3
 ```
 
 The caching software would first write to `cachedir/tmp` and only when we are sure that it has complete object, we will commit it to `cachedir/data`. The filenames in `tmp` will be randomly generated uuid.
-When the file is moved from `tmp` to `data` the name of the file will be sha256sum of the objectName. It will also have a corresponding json file containing info on `etag` and a field `anonymous` indicating if the object was put in the cache because of an anonymous request. If `anonymous` is true then it indicates that if the backend cloud storage is down then the object can be served anonymously. `etag` will be used for validating the cache. i.e if there is a GET request we first check if the cached object's etag is same as the one in the backend and then serve it from the cache.
+When the file is moved from `tmp` to `data` the name of the file will be sha256sum of the objectName.
+
+Each cached object will also have a json metadatafile:
+```
+{
+  "version" : 1,
+  "name" : "golden-gate.jpg",
+  "etag" : "33b4920378a69aa3a49f5c65f30c101b",
+  "atime" : "2017-03-29T17:47:35.372Z",
+  "anonymous" : false
+}
+
+```
+
+It will also have a corresponding json file containing info on `etag` and a field 
+
+`version`: json object version number.
+
+`name`: name of the object
+
+`etag` will be used for validating the cache. i.e if there is a GET request we first check if the cached object's etag is same as the one in the backend and then serve it from the cache.
+
+`atime`: last access time (used for LRU cache eviction)
+
+`anonymous`: indicates if the object was put in the cache because of an anonymous request. If `anonymous` is true then it indicates that if the backend cloud storage is down then the object can be served anonymously. 
+
 
 The Caching code would be:
 ```
