@@ -107,8 +107,8 @@ func NewCache(cacheDir string, cacheMaxPercent int, expiryDays int) (*Cache, err
 }
 ```
 
-Cache eviction
---------------
+Cache eviction:
+
 ```
 cacheEvict() {
         cacheMax = cacheMaxPercent
