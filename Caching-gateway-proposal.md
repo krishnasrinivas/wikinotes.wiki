@@ -29,6 +29,10 @@ Command line will look like:
 minio --cache-dir /mnt/cache --cache-max 80 --cache-expiry 180 gateway s3
 ```
 
+--cache-dir : the cache directory
+--cache-max : max percent of the free disk space that cache dir can use (can be calculated with the help of statvfs call) 80% by default
+--cache-expiry: used for cache eviction. Remove all the objects that were not accessed for certain number of days. 180 days by default.
+
 The caching software would first write to `cachedir/tmp` and only when we are sure that it has complete object, we will commit it to `cachedir/data`. The filenames in `tmp` will be randomly generated uuid.
 When the file is moved from `tmp` to `data` the name of the file will be sha256sum of the objectName.
 
@@ -36,7 +40,7 @@ Each cached object will also have a json metadatafile:
 ```
 {
   "version" : 1,
-  "name" : "golden-gate.jpg",
+  "name" : "bucket/golden-gate.jpg",
   "etag" : "33b4920378a69aa3a49f5c65f30c101b",
   "atime" : "2017-03-29T17:47:35.372Z",
   "anonymous" : false
@@ -44,7 +48,7 @@ Each cached object will also have a json metadatafile:
 
 ```
 
-`version`: json object version number.
+`version`: json object version number. Will change if the format of this json changes.
 
 `name`: name of the object
 
@@ -55,13 +59,18 @@ Each cached object will also have a json metadatafile:
 `anonymous`: indicates if the object was put in the cache because of an anonymous request. If `anonymous` is true then it indicates that if the backend cloud storage is down then the object can be served anonymously. 
 
 
-The Caching code would be:
+Rough code:
+
 ```
 type struct CacheObjectMeta {                                                                                                                                                                                                                                                                                                                                                               
-        ETag string       `json:"etag"`                                                                                                                                                                                                                                                                                                                                                     
+        Version string    `json:"version"`
+        Name string       `json:"name"`
+        ETag string       `json:"etag"`
+        Atime string      `json:"atime"`                                                                                                                                                                                                                                                                                                                                                     
         Anonymous bool    `json:"anonymous"`                                                                                                                                                                                                                                                                                                                                                
 }                                                                                                                                                                                                                                                                                                                                                                                           
-                                                                                                                                                                                                                                                                                                                                                                                            
+
+// Implements Reader Writer Closer                                                                                                                                                                                                                                                                                                                                                                                            
 type CacheResource struct {                                                                                                                                                                                                                                                                                                                                                                 
         os.File                                                                                                                                                                                                                                                                                                                                                                             
         tmpName string          // UUID in tmp dir                                                                                                                                                                                                                                                                                                                                          
@@ -70,18 +79,20 @@ type CacheResource struct {
                                                                                                                                                                                                                                                                                                                                                                                             
 type struct Cache {                                                                                                                                                                                                                                                                                                                                                                         
         path string                                                                                                                                                                                                                                                                                                                                                                         
+        cacheMaxPercent int
+        expiryDays int
 }                                                                                                                                                                                                                                                                                                                                                                                           
                                                                                                                                                                                                                                                                                                                                                                                             
-func (c Cache) Put(bucket, object string) (*CacheResource, error) {                                                                                                                                                                                                                                                                                                                         
+func (c Cache) Put(bucket, object string, anonymous bool) (*CacheResource, error) {                                                                                                                                                                                                                                                                                                                         
         // Create a uuid file in tmp                                                                                                                                                                                                                                                                                                                                                        
         // Return CacheResource                                                                                                                                                                                                                                                                                                                                                             
 }                                                                                                                                                                                                                                                                                                                                                                                           
                                                                                                                                                                                                                                                                                                                                                                                             
-func (c Cache) Commit(resource *CacheResource, meta CacheObjectMeta) error {                                                                                                                                                                                                                                                                                                                
+func (c Cache) Commit(resource *CacheResource, etag string) error {                                                                                                                                                                                                                                                                                                                
         // Move from tmp to data and create its json file.                                                                                                                                                                                                                                                                                                                                  
 }                                                                                                                                                                                                                                                                                                                                                                                           
                                                                                                                                                                                                                                                                                                                                                                                             
-func (c Cache) Get(bucket, object string) (io.ReadCloser, meta CacheObjectMeta, error) {                                                                                                                                                                                                                                                                                                    
+func (c Cache) Get(bucket, object string) (r io.ReadCloser, etag string, anonymous bool, err error) {                                                                                                                                                                                                                                                                                                    
         // Open file from data directory and return it.                                                                                                                                                                                                                                                                                                                                     
 }                                                                                                                                                                                                                                                                                                                                                                                           
 
@@ -89,14 +100,28 @@ func (c Cache) Delete(bucket, object string) error {
         // Delete from the data dir                                                                                                                                                          
 }
                                                                                                                                                                                                                                                                                                                                                                                             
-func NewCache(path string) (*Cache, error) {                                                                                                                                                                                                                                                                                                                                                
+func NewCache(cacheDir string, cacheMaxPercent int, expiryDays int) (*Cache, error) {                                                                                                                                                                                                                                                                                                                                                
         // If previously created format.json is of older version then cleanup the cache directory.                                                                                                                                                                                                                                                                                          
         // Create format.json if it does not exist.                                                                                                                                                                                                                                                                                                                                         
         // Create data and tmp directories.                                                                                                                                                                                                                                                                                                                                                 
 }
 ```
 
-The caching feature would be consumed at the object-handlers layer (S3 layer) because caching would work for both `minio server` and `minio gateway`
+Cache eviction
+--------------
+```
+cacheEvict() {
+        cacheMax = cacheMaxPercent
+        expiry = expiryDays
 
+        for {
+            remove all objects not accessed for expiry days
+            break loop if disk usage < (80% of (80% of total-disk-size))
+            expiry = expiry / 2
+        }
+}
+```
+
+The caching feature would be consumed at the object-handlers layer (S3 layer) because caching would work for both `minio server` and `minio gateway`
 
 
