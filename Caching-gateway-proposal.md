@@ -44,8 +44,6 @@ Each cached object will also have a json metadatafile:
 
 ```
 
-It will also have a corresponding json file containing info on `etag` and a field 
-
 `version`: json object version number.
 
 `name`: name of the object
