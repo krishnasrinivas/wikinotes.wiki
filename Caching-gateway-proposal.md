@@ -19,15 +19,19 @@ cachedir/
 format.json would be:
 ```
 {
-  "version" : 1
+  "version" : 1,
+  "format" : "cachefs"
 }
 ```
 
 Object json file would look like:
 ```
 {
+  "version" : 1,
+  "name" : "golden-gate.jpg",
   "etag" : "33b4920378a69aa3a49f5c65f30c101b",
-  "anonymous": false
+  "date" : "2017-03-29T17:47:35.372Z",
+  "anonymous" : false
 }
 
 ```
