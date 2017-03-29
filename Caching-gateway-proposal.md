@@ -30,10 +30,15 @@ Object json file would look like:
   "version" : 1,
   "name" : "golden-gate.jpg",
   "etag" : "33b4920378a69aa3a49f5c65f30c101b",
-  "date" : "2017-03-29T17:47:35.372Z",
+  "created" : "2017-03-29T17:47:35.372Z",
   "anonymous" : false
 }
 
+```
+
+Command line will look like:
+```
+minio --cache-dir /mnt/cache --cache-max 80 --cache-expiry 180 gateway s3
 ```
 
 The caching software would first write to `cachedir/tmp` and only when we are sure that it has complete object, we will commit it to `cachedir/data`. The filenames in `tmp` will be randomly generated uuid.
