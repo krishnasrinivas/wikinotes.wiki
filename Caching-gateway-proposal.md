@@ -30,7 +30,9 @@ minio --cache-dir /mnt/cache --cache-max 80 --cache-expiry 180 gateway s3
 ```
 
 --cache-dir : the cache directory
+
 --cache-max : max percent of the free disk space that cache dir can use (can be calculated with the help of statvfs call) 80% by default
+
 --cache-expiry: used for cache eviction. Remove all the objects that were not accessed for certain number of days. 180 days by default.
 
 The caching software would first write to `cachedir/tmp` and only when we are sure that it has complete object, we will commit it to `cachedir/data`. The filenames in `tmp` will be randomly generated uuid.
