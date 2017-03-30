@@ -34,7 +34,7 @@ minio --cache-dir /mnt/cache --cache-max 80 --cache-verify 1d gateway azure
 
 --cache-max : max percent of the free disk space that cache dir can use (can be calculated with the help of statvfs call) 80% by default
 
---cache-verify:  Used for revalidation of the cached objects. For ex `1d` we check the current time and stat.atime and see if the atime is older than `1 day` and revalidate using etag.
+--cache-verify:  Used for revalidation of the cached objects. For ex `1d` we check the current time and stat.atime and see if the atime is older than `1 day` and revalidate using etag. Default value is 0 which means never verify.
 
 The caching software would first write to `cachedir/tmp` and only when we are sure that it has complete object, we will commit it to `cachedir/data`. The filenames in `tmp` will be randomly generated uuid.
 When the file is moved from `tmp` to `data` the name of the file will be sha256sum of the objectName.
