@@ -26,7 +26,7 @@ format.json would be:
 
 Command line will look like:
 ```
-minio --cache-dir /mnt/cache --cache-max 80 --cache-expiry 180 gateway s3
+minio --cache-dir /mnt/cache --cache-max 80 --cache-expiry 180 gateway azure
 ```
 
 --cache-dir : the cache directory
