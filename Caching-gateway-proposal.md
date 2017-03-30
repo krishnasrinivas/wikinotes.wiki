@@ -125,6 +125,7 @@ cacheEvict() {
 ```
 
 NOTE:
+
 The caching feature would be consumed at the object-handlers layer (S3 layer) because caching would work for both `minio server` and `minio gateway`
 
-
+I will check with AB if we can use stat's atime instead of maintaining our own atime.
