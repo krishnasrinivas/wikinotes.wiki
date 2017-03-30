@@ -107,7 +107,7 @@ func NewCache(cacheDir string, cacheMaxPercent int, expiryDays int) (*Cache, err
 }
 ```
 
-Cache eviction:
+Cache eviction algo:
 
 ```
 cacheEvict() {
@@ -115,8 +115,8 @@ cacheEvict() {
         expiry = expiryDays
 
         for {
-            remove all objects not accessed for expiry days
-            break loop if disk usage < (80% of (80% of total-disk-size))
+            break loop if disk-used < (80% of (80% of total-disk-size))
+            remove all objects not accessed for "expiry" days
             expiry = expiry / 2
         }
 }
