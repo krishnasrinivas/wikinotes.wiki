@@ -124,6 +124,7 @@ cacheEvict() {
 }
 ```
 
+NOTE:
 The caching feature would be consumed at the object-handlers layer (S3 layer) because caching would work for both `minio server` and `minio gateway`
 
 
