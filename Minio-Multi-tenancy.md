@@ -1,4 +1,4 @@
-# Multi-tenancy in minio. [![Gitter](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/minio/minio)
+# Multi-tenancy in minio.
 
 
 ## Multi-tenancy for applications.
