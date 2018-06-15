@@ -10,3 +10,5 @@ The POST body will be:
         "headers": {....},
     }
 ```
+
+The OPA server will respond if the request should be allowed or not.
