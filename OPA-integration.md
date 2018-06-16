@@ -7,6 +7,7 @@ The POST body will be:
         "bucket": "testbucket",
         "object": "testobject",
         "action": "s3:PutObject",
+        "SourceIP": 192.168.0.1,
         "headers": {....},
     }
 ```
