@@ -16,7 +16,7 @@ The OPA server will respond if the request should be allowed or not.
 
 Minio server's config.json will have OPA related configuration as:
 ```
-    "bucket-access" : {
+    "access-policy" : {
          "authentication": "opa-auth-token",
          "endpoint": "https://opaserver/v1/data/httpapi/authz"
     }
