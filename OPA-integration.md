@@ -13,6 +13,12 @@ The POST body will be:
 ```
 
 The OPA server will respond if the request should be allowed or not.
+Response:
+```
+{
+    "allow": true
+}
+```
 
 Minio server's config.json will have OPA related configuration as:
 ```
