@@ -1,5 +1,5 @@
 ```
-mbr add ALIAS http://minio1:9000/ ACCESSKEY SECRETKEY http://minio2:9000/BUCKET/PREFIX/ ACCESSKEY SECRETKEY
+mbr add ALIAS http://ACCESSKEY:SECRETKEY@minio1:9000/ http://ACCESSKEY:SECRETKEY@minio2:9000/BUCKET/PREFIX/
 mbr snapshot ALIAS tag
 mbr restore ALIAS tag
 mbr list ALIAS <tag>
