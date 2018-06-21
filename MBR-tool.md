@@ -11,7 +11,7 @@ mbr delete tgt/BUCKET/PREFIX <tag>
 mbr delete tgt/BUCKET/PREFIX all --force
 ```
 
-> mbr snapshot tag src tgt/BUCKET/PREFIX/
+### mbr snapshot tag src tgt/BUCKET/PREFIX/
 
 This list all the buckets and all the files recursively and stores in a `tag.yaml` file:
 ```
@@ -38,7 +38,7 @@ bucket3:
     etag: ETAG9
 ```
 
-mbr then stores `tag.yml` in `tgt/BUCKET/PREFIX/mbr/tags/`
+mbr stores `tag.yml` in `tgt/BUCKET/PREFIX/mbr/tags/`
 mbr then mirrors everything in `src` into `tgt/BUCKET/PREFIX/mbr/snapshots/` like this:
 ```
 tgt/BUCKET/PREFIX/mbr/snapshots/bucket1/object1
@@ -52,18 +52,18 @@ tgt/BUCKET/PREFIX/mbr/snapshots/bucket3/object8
 tgt/BUCKET/PREFIX/mbr/snapshots/bucket3/object9
 ```
 
-> mbr restore tag tgt/BUCKET/PREFIX src
+### mbr restore tag tgt/BUCKET/PREFIX src
 
 This restores all the contents of `tag` from tgt/BUCKET/PREFIX to src
 
-> mbr list tgt/BUCKET/PREFIX <tag>
+###  mbr list tgt/BUCKET/PREFIX <tag>
 
 If `tag` is not specified, it lists all the tags. If `tag` is specified it lists the contents of `tag.yml`
 
-> mbr delete tgt/BUCKET/PREFIX <tag>
+###  mbr delete tgt/BUCKET/PREFIX <tag>
 
 This deletes the particular snapshot identified by `tag` - i.e it deletes all the files referenced only in this snapshot.
 
-> mbr delete tgt/BUCKET/PREFIX all --force
+###  mbr delete tgt/BUCKET/PREFIX all --force
 
 This deletes everything inside `tgt/BUCKET/PREFIX`
