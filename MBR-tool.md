@@ -2,7 +2,7 @@ mbr is a tool written in go which is a wrapper around `mc`
 
 ```
 mbr host add src http://minio1:9000/ ACCESSKEY SECRETKEY
-mbr host add dst http://minio1:9000/ ACCESSKEY SECRETKEY
+mbr host add tgt http://minio1:9000/ ACCESSKEY SECRETKEY
 
 mbr snapshot tag src tgt/BUCKET/PREFIX/
 mbr restore tag tgt/BUCKET/PREFIX src
