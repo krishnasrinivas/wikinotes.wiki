@@ -1,3 +1,4 @@
+```
 version: 0.1
 log:
     fields:
@@ -18,3 +19,4 @@ storage:
         v4auth: true
         chunksize: 5242880
         rootdirectory: /
+```
