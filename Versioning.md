@@ -88,3 +88,4 @@ we can translate it to `hello.txt.versions/0`
 
 we can delete `hello.txt.versions/2018-07-20T01-41-19.342Z`
 
+Note: there will be no support for DeleteMarkers
