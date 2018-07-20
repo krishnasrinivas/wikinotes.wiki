@@ -23,7 +23,7 @@ part.1   xl.json
 krishna@escape:~$
 ```
 
-Contents of the file:
+Contents of the versioning.json file:
 ```
 <VersioningConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/"> 
   <Status>Enabled</Status> 
