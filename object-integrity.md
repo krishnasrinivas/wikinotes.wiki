@@ -12,4 +12,4 @@ where `HASH = sha256(shasPart1..., shasPart2..., shasPart3...)`
 
 `shasPart3 = [HASH1, HASH2, HASH3, ...]`
 
-In case of simple PutObject(), `HASH = (HASH1, HASH2, HASH3 ...)`
+In case of simple PutObject(), `HASH = sha256(HASH1, HASH2, HASH3 ...)`
