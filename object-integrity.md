@@ -6,11 +6,11 @@ During complete multipart the server returns `X-Amz-Super-SHA256: HASH`
 
 where `HASH = sha256(shasPart1..., shasPart2..., shasPart3...)`
 
-`shasPart1 = [HASH1, HASH2, HASH3, ...]`
+`shasPart1 = [HASH1, HASH2, HASH3]`
 
-`shasPart2 = [HASH1, HASH2, HASH3, ...]`
+`shasPart2 = [HASH1]`
 
-`shasPart3 = [HASH1, HASH2, HASH3, ...]`
+`shasPart3 = [HASH1, HASH2]`
 
 where HASH1, HASH2 etc are hashes of 1MB blocks.
 
