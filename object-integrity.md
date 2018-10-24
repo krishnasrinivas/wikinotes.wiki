@@ -15,6 +15,8 @@ where `HASH = sha256(shasPart1..., shasPart2..., shasPart3...)`
 
 `shasPart3 = [HASH1, HASH2, HASH3, ...]`
 
+where HASH1, HASH2 etc are hashes of 1MB blocks.
+
 In case of simple PutObject(), `HASH = sha256(HASH1, HASH2, HASH3 ...)`
 
 approach-2
