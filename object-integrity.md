@@ -5,7 +5,7 @@ This comes with the restriction that parts have to be aligned to 1MB except the 
 
 Client sets `X-Amz-Calculate-Super-SHA256: true` in initiate-multipart-upload.
 
-During complete multipart the server returns `X-Amz-Calculate-SHA256: HASH`
+During complete multipart the server returns `X-Amz-Super-SHA256: HASH`
 
 where `HASH = sha256(shasPart1..., shasPart2..., shasPart3...)`
 
