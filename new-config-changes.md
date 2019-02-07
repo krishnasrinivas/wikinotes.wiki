@@ -110,7 +110,7 @@ type KV struct {
 
 type subsysConfig map[string][]KV
 
-type config map[string]subsysConfig
+type serverConfig map[string]subsysConfig
 ```
 
 
