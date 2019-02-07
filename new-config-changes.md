@@ -108,7 +108,9 @@ type KV struct {
 	Value string `json:"value"`
 }
 
-type config map[string]map[string][]KV
+type subsysConfig map[string][]KV
+
+type config map[string]subsysConfig
 ```
 
 
