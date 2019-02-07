@@ -37,7 +37,7 @@ mc admin config delete notify.redis
 
 ```
 $ mc admin config get region
-set name=us-east-1 <--- set looks a bit weird here, maybe we should display just "name=us-east-1"
+set region name=us-east-1 <--- set looks a bit weird here, maybe we should display just "name=us-east-1"
 
 $ mc admin config get
 set worm state=enabled
