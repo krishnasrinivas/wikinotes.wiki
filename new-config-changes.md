@@ -36,10 +36,6 @@ mc admin config delete notify.redis
 ```
 
 ```
-$ mc admin config get notify.redis
-set notify.redis format=namespace address=1.1.1.1 password=test123
-$ mc admin config get region
-set name=us-east-1
 $ mc admin config get
 set worm state=enabled
 set region name=us-east-1
@@ -47,7 +43,12 @@ set credential accesskey=minio secretkey=minio123
 set cache drives=/mnt/disk1,/mnt/disk2,/mnt/disk3 expiry=90 state=disabled
 set notify.redis:redis1 format=namespace address=1.1.1.1 password=test123
 set notify.redis format=namespace address=1.1.1.1 password=test123
-$
+
+$ mc admin config get notify.redis
+set notify.redis format=namespace address=1.1.1.1 password=test123
+
+$ mc admin config get region
+set name=us-east-1 <--- set looks a bit weird here, maybe we should display just "name=us-east-1"
 ```
 
 
