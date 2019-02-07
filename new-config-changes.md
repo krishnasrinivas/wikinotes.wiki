@@ -96,6 +96,7 @@ Sample JSON:
     "redis1": [
       {"key":"endpoint", "value":"http://localhost:9002"},
       {"key":"password", "value":"somepassword2"},
+      {"key":"state", "value":"disabled"},
     ]
   }
 }
