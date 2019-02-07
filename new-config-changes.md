@@ -26,6 +26,13 @@ mc admin config set notify.redis:redis1 format=namespace address=1.1.1.1 passwor
 mc admin config set notify.redis:redis1 password=newpasswd # Just update the password
 mc admin config set notify.redis:redis1 state=disabled # Just update the state 
 mc admin config delete notify.redis:redis1
+
+
+mc admin config set notify.redis format=namespace address=1.1.1.1 password=test123
+mc admin config set notify.redis password=newpasswd # Just update the password
+mc admin config set notify.redis state=disabled # Just update the state 
+mc admin config delete notify.redis
+
 ```
 
 Backend JSON:
