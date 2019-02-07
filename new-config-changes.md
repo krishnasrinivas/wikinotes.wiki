@@ -1,6 +1,6 @@
 Command line syntax:
 ```
-mc admin config set|delete SUBSYS[:NAME] key1=value1 key2=value2
+mc admin config set|get|delete SUBSYS[:NAME] key1=value1 key2=value2
 ```
 
 Example:
