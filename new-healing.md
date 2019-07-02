@@ -9,7 +9,7 @@ Minio server saves into memory a list of all objects for which PutObject and Com
 2) GlobalHeal
 Each erasure set will have one go-routine responsible for healing that erasure set.
 Pseudocode will be:
-
+```
 func healErasureSet() {
 hold Lock() on the erasure-set (so that only one server heals the set)
 heal the erasure set
@@ -40,5 +40,4 @@ func watchForNewDisks() {
   }
 }
 
-
-
+```
