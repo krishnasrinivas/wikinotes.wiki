@@ -6,8 +6,11 @@ There will be three heal processes:
 1) MRF (most recent failed)
 
 Minio server saves into memory a list of all objects for which PutObject and CompleteMultiPart operations failed on atleast one drives.
+
 Memory data structure can be map and we can remember max 10000 entries.
+
 for the map, key can be object name, value can be disk numbers where the operation failed
+
 We can have a loop which loops through the map and heal the objects if the failed disks have come up.
 
 
