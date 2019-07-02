@@ -30,10 +30,13 @@ func globalHealPerErasureSet() {
     healErasureSet()
   }
 }
+```
 
+3) New disks detection:
+```
 func watchForNewDisks() {
   for {
-    for all local disks, find out new disks mounted (compare device ID of the export path with that of "/")
+    for all local disks, find out new disks mounted (on missing format.json drives, compare device ID of the export path with that of "/")
     figure out erasure sets that needs to be healed from the new disks
     for each erasure set that needs to be healed, call healErasureSet()
     sleep for 10 minutes
