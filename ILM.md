@@ -1,4 +1,4 @@
-ILM will be a separate subsystem. It will have it's own scanning go-routine.
+ILM will be a separate subsystem. It will have it's own scanning go-routine. (i.e not dependent on healing's scanning)
 It will roughly look like:
 ```
 func ILMRoutine() {
