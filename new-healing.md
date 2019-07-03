@@ -55,4 +55,4 @@ func watchForNewDisks() {
 
 ```
 
-question: how to figure out which set a new disk belongs to?
+question: how to figure out which set a new disk belongs to? (Refer to how format.json healing is done currently)
