@@ -7,5 +7,6 @@ func ILMRoutine() {
  }
 }
 ```
-for listing xlSets.ListObjects() itself can be used for scanning.
+For listing xlSets.ListObjects() itself can be used for scanning.
+
 Need to explore how things can be made efficient: for example if a bucket's oldest object (and it's modtime) can be noted in memory and scanning can be skipped next time (as we already know that oldest object would not have expired)
