@@ -1,7 +1,7 @@
 Healing
 =======
 
-There will be three heal processes:
+There will be three heal subsystems:
 
 1) MRF (most recent failed)
 
