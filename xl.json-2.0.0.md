@@ -143,3 +143,18 @@ The `[]objects` contains all the different versions of the object. This array ca
 The last element of this array is the latest. In the above ex. delete-marker is the latest element.
 
 We will support versioning on newly created buckets. i.e we don't support versioning on xl.json `1.0.X`
+
+backend directory tree structure:
+```
+disk1/
+└── bucket
+    └── object
+        ├── a192c1d5-9bd5-41fd-9a90-ab10e165398d
+        │   └── part.1
+        ├── c06e0436-f813-447e-ae5e-f2564df9dfd4
+        │   └── part.1
+        ├── df433928-2dcf-47b1-a786-43efa0f6b424
+        │   └── part.1
+        └── xl.json
+```
+
