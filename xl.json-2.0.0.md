@@ -245,3 +245,60 @@ disk1/
         └── xl.json
 ```
 
+
+Data structures:
+```
+type xlMetaV2DeleteMarker struct {
+	VersionID string    `json:"id"`
+	ModTime   time.Time `json:"modTime"`
+}
+
+type xlMetaV2Object struct {
+	VersionID string `json:"id"`
+	Data      struct {
+		Dir     string `json:"dir"`
+		Erasure struct {
+			Algorithm    string `json:"algorithm"`
+			Data         int    `json:"data"`
+			Parity       int    `json:"parity"`
+			BlockSize    int    `json:"blockSize"`
+			Index        int    `json:"index"`
+			Distribution []int  `json:"distribution"`
+			CheckSum     struct {
+				Algorithm string `json:"algorithm"`
+			} `json:"checksum"`
+		} `json:"erasure"`
+		Parts []struct {
+			Number int               `json:"number"`
+			Name   string            `json:"name"`
+			Size   int               `json:size`
+			Meta   map[string]string `json:"meta"`
+		} `json:"parts"`
+	}
+	Stat struct {
+		Size    int       `json:"size"`
+		ModTime time.Time `json:"modTime"`
+	} `json:"stat"`
+	Meta struct {
+		Sys  map[string]string `json:"sys"`
+		User map[string]string `json:"user"`
+	} `json:"meta"`
+}
+
+type xlMetaV2Link xlMetaV2Object
+
+type xlMetaV2JournalEntry struct {
+	Type         string                `json:"type"`
+	DeleteMarker *xlMetaV2DeleteMarker `json:"delete,omitempty"`
+	Object       *xlMetaV2Object       `json:"object,omitempty"`
+	Link         *xlMetaV2Link         `json:"link,omitempty"`
+}
+
+type xlMetaV2 struct {
+	Version string `json:"version"` // Version of the current `xl.json`.
+	Format  string `json:"format"`  // Format of the current `xl.json`.
+	XL      struct {
+		Journal []xlMetaV2JournalEntry `json:"journal"`
+	} `json:"xl"`
+}
+```
