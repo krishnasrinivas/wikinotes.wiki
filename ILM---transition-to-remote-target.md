@@ -1,5 +1,5 @@
 ```
-mc admin ilm TARGE/BUCKET BACKEND ARGS
+bash$ mc admin ilm TARGE/BUCKET BACKEND ARGS
 ARN = 'arn:minio:ilm::c5be6b16-769d-432a-9ef1-4567081f3566:'
 ```
 
