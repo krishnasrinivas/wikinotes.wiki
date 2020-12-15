@@ -27,7 +27,7 @@ config file:
             "Transitions": [
                 {
                     "Date": "2015-11-10T00:00:00.000Z",
-                    "Target": "ARN1"
+                    "Target": "LABEL1/CLASS"
                 }
             ]
         },
@@ -38,7 +38,7 @@ config file:
             "Transitions": [
                 {
                     "Date": "2015-11-10T00:00:00.000Z",
-                    "Target": "ARN2"
+                    "Target": "LABEL2/CLASS"
                 }
             ]
         },
