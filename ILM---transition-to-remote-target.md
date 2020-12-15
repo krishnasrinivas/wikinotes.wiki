@@ -4,9 +4,13 @@ ARN = 'arn:minio:ilm:us-east-1:c5be6b16-769d-432a-9ef1-4567081f3566:'
 ```
 
 BACKEND can be:
+
 s3
+
 glacier
+
 azure
+
 gcs
 
 ```
