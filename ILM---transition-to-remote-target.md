@@ -3,6 +3,14 @@ bash$ mc admin ilm TARGET/BUCKET BACKEND ARGS
 ARN = 'arn:minio:ilm::c5be6b16-769d-432a-9ef1-4567081f3566:'
 ```
 
+```
+mc admin bucket remote add sitea/sourcebucket https://foobar:foo12345@minio.siteb.example.com/targetbucket/prefix --service "transition" --region "us-west-1" --label "customglacier" --target-type glacier --storage-class IA
+ARN = 'arn:minio:ilm::c5be6b16-769d-432a-9ef1-4567081f3566:'
+
+
+mc admin bucket remote rm myminio/srcbucket --arn "arn:minio:replication:us-west-1:993bc6b6-accd-45e3-884f-5f3e652aed2a:dest1"
+```
+
 BACKEND can be:
 
 s3
