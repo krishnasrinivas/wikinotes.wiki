@@ -1,5 +1,5 @@
 ```
-mc admin ilm [add|rm|ls|set|export|import] TARGE/BUCKET BACKEND ARGS
+mc admin ilm TARGE/BUCKET BACKEND ARGS
 ARN = 'arn:minio:ilm:us-east-1:c5be6b16-769d-432a-9ef1-4567081f3566:'
 ```
 
@@ -14,7 +14,7 @@ azure
 gcs
 
 ```
-mc ilm [import|export] TARGET/BUCKET
+mc ilm [add|rm|ls|set|export|import] TARGET/BUCKET
 ```
 config file:
 ```
