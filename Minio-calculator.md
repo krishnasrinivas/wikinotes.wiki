@@ -1,7 +1,7 @@
 ```
 Number of servers (num_servers)
 Number of drives per server (drives_per_server)
-Drive capacity (drive_size)
+Drive capacity (drive_capacity)
 EC Stripe size (stripe_size)
 EC Parity (parity_count)
 ```
@@ -36,3 +36,10 @@ if stripe_size = 9, then parity_count = [2,3,4]
 if stripe_size = 10, then parity_count = [2,3,4,5]
 ```
 Once all the fields on the left side of the calculator is filled, the fields on the right side can be calculated automatically.
+
+raw_capacity = num_servers*drives_per_server*drive_capacity
+usable_capacity = raw_capacity * (stripe_size-parity_count)/stripe_size
+storage_efficiency = (stripe_size-parity_count)/stripe_size
+drive_failure_tolerance = parity_count out of stripe_size
+                          ((parity_count/stripe_size)*num_servers*drives_per_server) out of (num_servers*drives_per_server)
+
