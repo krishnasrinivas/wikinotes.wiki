@@ -19,7 +19,7 @@ while(num_servers_per_shard > 16) {
   }                                                                                                                                                                                                                
 }                                                                                                                                                                                                                  
                                                                                                                                                                                                                    
-if (num_servers_per_shard == 2) {                                                                                                                                                                                  
+if (num_servers_per_shard == 2 || num_servers_per_shard == 1 ) {                                                                                                                                                                                  
   // raise exception                                                                                                                                                                                               
 }                                                                                                                                                                                                                  
 ```
