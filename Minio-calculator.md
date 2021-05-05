@@ -60,6 +60,8 @@ raw_capacity = num_servers*drives_per_server*drive_capacity
 storage_efficiency = (stripe_size-parity_count)/stripe_size
 usable_capacity = raw_capacity * storage_efficiency
 drive_failure_tolerance = parity_count out of stripe_size
-                          ((parity_count/stripe_size)*num_servers*drives_per_server) out of (num_servers*drives_per_server)
+                          ((parity_count/stripe_size)*num_servers*drives_per_server) in total
+server_failure_tolerance = (parity_count*num_servers_per_shard)/stripe_size out of num_servers_per_shard
+                           ((parity_count*num_servers_per_shard)/stripe_size)*num_shards) in total
 
 ```
