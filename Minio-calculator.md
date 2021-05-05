@@ -14,7 +14,7 @@ num_shards = 1
 while(num_servers_per_shard > 16) {                                                                                                                                                                                
   num_shards++                                                                                                                                                                                                     
   if (num_servers_per_shard % num_shards) == 0 {                                                                                                                                                                   
-    num_servers_per_shard = num_servers_per_shard/2                                                                                                                                                                
+    num_servers_per_shard = num_servers_per_shard/num_shards                                                                                                                                                                
     break                                                                                                                                                                                                          
   }                                                                                                                                                                                                                
 }                                                                                                                                                                                                                  
