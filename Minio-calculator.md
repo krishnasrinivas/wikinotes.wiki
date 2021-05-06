@@ -56,12 +56,17 @@ if stripe_size = 10, then parity_count = [2,3,4,5]
 Once all the fields on the left side of the calculator is filled, the fields on the right side can be calculated automatically.
 
 ```
+dft = parity_count
+if (dft == stripe_size/2) {
+  dft++
+}
+
 raw_capacity = num_servers*drives_per_server*drive_capacity
 storage_efficiency = (stripe_size-parity_count)/stripe_size
 usable_capacity = raw_capacity * storage_efficiency
-drive_failure_tolerance = parity_count out of stripe_size
-                          ((parity_count/stripe_size)*num_servers*drives_per_server) in total
-server_failure_tolerance = (parity_count*num_servers_per_shard)/stripe_size out of num_servers_per_shard
-                           ((parity_count*num_servers_per_shard)/stripe_size)*num_shards) in total
+drive_failure_tolerance = dft out of stripe_size
+                          ((dft/stripe_size)*num_servers*drives_per_server) in total
+server_failure_tolerance = (dft*num_servers_per_shard)/stripe_size out of num_servers_per_shard
+                           ((dft*num_servers_per_shard)/stripe_size)*num_shards) in total
 
 ```
