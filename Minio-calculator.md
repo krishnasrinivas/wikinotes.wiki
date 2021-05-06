@@ -58,7 +58,7 @@ Once all the fields on the left side of the calculator is filled, the fields on 
 ```
 dft = parity_count
 if (dft == stripe_size/2) {
-  dft++
+  dft--
 }
 
 raw_capacity = num_servers*drives_per_server*drive_capacity
