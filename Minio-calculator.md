@@ -30,7 +30,11 @@ Once the user selects parity_count, the rest of the fields (in the right side of
 
 stripe_size drop down values are populated like this:
 ```
+if (num_shards == 1) {
 stripe_size = [num_servers_per_shard*1, num_servers_per_shard*2, num_servers_per_shard*3 ...., num_servers_per_shard*n] WHERE num_servers_per_shard*n <= 16 AND (num_servers_per_shard*drives_per_server)%stripe_size == 0
+} else {
+stripe_size = [num_servers_per_shard]
+}
 ```
 (num_servers_per_shard*drives_per_server)%stripe_size == 0 : this ensures that all the drives get utilized
 
