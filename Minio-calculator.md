@@ -8,16 +8,16 @@ EC Parity (parity_count)
 
 num_servers_per_shard is calculated as follows:
 ```
-num_servers_per_shard = num_servers                                                                                                                                                                                
-num_shards = 1                                                                                                                                                                                                     
-                                                                                                                                                                                                                   
-while(num_servers_per_shard > 16) {                                                                                                                                                                                
-  num_shards++                                                                                                                                                                                                     
-  if (num_servers_per_shard % num_shards) == 0 {                                                                                                                                                                   
-    num_servers_per_shard = num_servers_per_shard/num_shards                                                                                                                                                                
-    break                                                                                                                                                                                                          
-  }                                                                                                                                                                                                                
-}                                                                                                                                                                                                                  
+var num_servers_per_shard = num_servers
+num_shards = 1
+
+while(num_servers_per_shard > 16) {
+  num_shards++
+  
+  if ((num_servers % num_shards) == 0) {
+    num_servers_per_shard = num_servers/num_shards
+  }
+}
                                                                                                                                                                                                                    
 if (num_servers_per_shard == 2 || num_servers_per_shard == 1 ) {                                                                                                                                                                                  
   // raise exception                                                                                                                                                                                               
