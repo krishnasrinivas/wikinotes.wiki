@@ -68,9 +68,9 @@ if (dft == stripe_size/2) {
 raw_capacity = num_servers*drives_per_server*drive_capacity
 storage_efficiency = (stripe_size-parity_count)/stripe_size
 usable_capacity = raw_capacity * storage_efficiency
-drive_failure_tolerance = dft out of stripe_size
-                          ((dft/stripe_size)*num_servers*drives_per_server) in total
-server_failure_tolerance = (dft*num_servers_per_shard)/stripe_size out of num_servers_per_shard
-                           ((dft*num_servers_per_shard)/stripe_size)*num_shards) in total
+drive_failure_tolerance = (dft/stripe_size)*num_servers*drives_per_server in total
+                          ( dft out of stripe_size )
+server_failure_tolerance = (dft*num_servers_per_shard)/stripe_size)*num_shards in total
+                           ( (dft*num_servers_per_shard)/stripe_size out of num_servers_per_shard )
 
 ```
